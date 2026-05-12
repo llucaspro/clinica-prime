@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Odontologia — Excelência em Sorriso</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+    <style>
+        :root {
+            --black: #050608;
+            --dark: #0a0c0f;
+            --card-bg: #0d1117;
+            --green: #3dd68c;
+            --green-dim: #1f7a4d;
+            --green-neon: #4fffb0;
+            --gold: #c9a84c;
+            --white: #f5f5f0;
+            --white-dim: rgba(245,245,240,0.6);
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.08);
+            --green-glass: rgba(61,214,140,0.06);
+            --green-border: rgba(61,214,140,0.2);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: initial;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ── NOISE OVERLAY ── */
+        .noise {
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.2;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(180deg, rgba(5,6,8,0.8) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 16px 5%;
+            background: rgba(5,6,8,0.95);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--green-glass);
+            border: 1px solid var(--green-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .logo-text span {
+            font-size: 0.6rem;
+            color: var(--green);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-cta {
+            background: var(--green);
+            color: var(--black);
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            box-shadow: 0 0 20px rgba(61,214,140,0.2);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(61,214,140,0.4);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 70% 30%, rgba(61,214,140,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 70%, rgba(201,168,76,0.05) 0%, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--green-glass);
+            border: 1px solid var(--green-border);
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: var(--green);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 30px;
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-title em {
+            color: var(--green);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--white-dim);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--black);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(61,214,140,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(61,214,140,0.5);
+        }
+
+        .btn-secondary {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            color: var(--green);
+            transform: translateX(5px);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            mask-image: linear-gradient(to left, black 60%, transparent);
+            filter: brightness(0.7) saturate(0.8);
+        }
+
+        /* ── PROCEDURES ── */
+        section {
+            padding: 120px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+        }
+
+        .section-title em {
+            color: var(--green);
+            font-style: italic;
+        }
+
+        .procedures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .procedure-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .procedure-card:hover {
+            border-color: var(--green-border);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-img {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .procedure-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--green-glass);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .card-desc {
+            color: var(--white-dim);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .card-link {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* ── DIFFERENTIALS ── */
+        #differentials {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .diff-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .diff-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .diff-item {
+            padding: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .diff-item:hover {
+            border-color: var(--green-border);
+            transform: scale(1.05);
+        }
+
+        .diff-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .diff-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .diff-text {
+            font-size: 0.85rem;
+            color: var(--white-dim);
+        }
+
+        .diff-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .diff-img-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .diff-img-wrapper:nth-child(2) { margin-top: 40px; }
+        .diff-img-wrapper:nth-child(3) { margin-top: -40px; }
+
+        .diff-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.5);
+            transition: var(--transition);
+        }
+
+        .diff-img-wrapper:hover img {
+            filter: grayscale(0);
+            transform: scale(1.1);
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .quote-icon {
+            color: var(--green);
+            opacity: 0.2;
+            position: absolute;
+            top: 30px;
+            right: 30px;
+        }
+
+        .test-stars {
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .test-text {
+            font-style: italic;
+            color: var(--white-dim);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .test-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .test-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--green-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .test-info h4 {
+            font-size: 1rem;
+        }
+
+        .test-info span {
+            font-size: 0.8rem;
+            color: var(--green);
+        }
+
+        /* ── CTA ── */
+        #cta {
+            text-align: center;
+            background: linear-gradient(rgba(5,6,8,0.9), rgba(5,6,8,0.9)), url('https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/MMgNwjEWeoaQvviN.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 150px 5%;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 30px;
+        }
+
+        .cta-desc {
+            font-size: 1.2rem;
+            color: var(--white-dim);
+            margin-bottom: 50px;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 80px 5% 40px;
+            background: var(--dark);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand p {
+            color: var(--white-dim);
+            margin: 20px 0;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-dim);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            border-color: var(--green);
+            color: var(--green);
+            background: var(--green-glass);
+        }
+
+        .footer-title {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--white-dim);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            color: var(--white-dim);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom span {
+            color: var(--green);
+        }
+
+        /* ── FLOATING WHATSAPP ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .hero-image { opacity: 0.3; width: 100%; }
+            .diff-layout { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 5%; }
+            .hero-title { font-size: 3.5rem; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .diff-items { grid-template-columns: 1fr; }
+            .hero-btns { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ── ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon"><i data-lucide="gem"></i></div>
+            <div class="logo-text">
+                <h1>Prime</h1>
+                <span>Clínica Odontológica</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#procedures">Procedimentos</a></li>
+            <li><a href="#differentials">Diferenciais</a></li>
+            <li><a href="#testimonials">Depoimentos</a></li>
+        </ul>
+        <a href="https://wa.me/message/NXNX54IA5CBYK1" class="nav-cta" target="_blank">Agendar Consulta</a>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="badge">
+                <div class="badge-dot"></div>
+                ✦ Tecnologia & Arte em Sorrisos
+            </div>
+            <h1 class="hero-title">Sua melhor versão começa com um <em>sorriso Prime</em>.</h1>
+            <p class="hero-desc">Elevamos o padrão da odontologia estética com tratamentos exclusivos, tecnologia de ponta e um cuidado verdadeiramente cinematográfico.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/message/NXNX54IA5CBYK1" class="btn-primary" target="_blank">
+                    Começar Transformação <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="#procedures" class="btn-secondary">
+                    Ver Procedimentos <i data-lucide="play-circle"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/lKAEGMnlcheApDgH.jpg" alt="Sorriso Perfeito">
+        </div>
+    </section>
+
+    <section id="procedures">
+        <div class="section-header">
+            <span class="section-label">Nossa Especialidade</span>
+            <h2 class="section-title">Tratamentos de <em>Alto Padrão</em></h2>
+        </div>
+        <div class="procedures-grid">
+            <!-- Procedure 1 -->
+            <div class="procedure-card reveal">
+                <div class="card-img">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/FqRyncYubCylKtBU.jpg" alt="Lentes de Porcelana">
+                </div>
+                <div class="card-content">
+                    <div class="card-icon"><i data-lucide="sparkles"></i></div>
+                    <h3 class="card-title">Lentes de Porcelana</h3>
+                    <p class="card-desc">O segredo dos sorrisos das estrelas. Laminados ultra-finos que corrigem cor, forma e alinhamento com naturalidade absoluta.</p>
+                    <a href="https://wa.me/message/NXNX54IA5CBYK1" class="card-link">Saiba mais <i data-lucide="chevron-right"></i></a>
+                </div>
+            </div>
+            <!-- Procedure 2 -->
+            <div class="procedure-card reveal">
+                <div class="card-img">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/IWPGqelNwnTuSiaD.jpg" alt="Implantes Dentários">
+                </div>
+                <div class="card-content">
+                    <div class="card-icon"><i data-lucide="anchor"></i></div>
+                    <h3 class="card-title">Implantes & Próteses</h3>
+                    <p class="card-desc">Recupere sua função mastigatória e confiança com implantes de última geração e materiais bio-compatíveis premium.</p>
+                    <a href="https://wa.me/message/NXNX54IA5CBYK1" class="card-link">Saiba mais <i data-lucide="chevron-right"></i></a>
+                </div>
+            </div>
+            <!-- Procedure 3 -->
+            <div class="procedure-card reveal">
+                <div class="card-img">
+                    <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/XctpDqMfPytbMzGh.jpg" alt="Estética Facial">
+                </div>
+                <div class="card-content">
+                    <div class="card-icon"><i data-lucide="user"></i></div>
+                    <h3 class="card-title">Estética Facial</h3>
+                    <p class="card-desc">Equilíbrio perfeito entre o sorriso e as linhas do rosto. Procedimentos minimamente invasivos para realçar sua beleza natural.</p>
+                    <a href="https://wa.me/message/NXNX54IA5CBYK1" class="card-link">Saiba mais <i data-lucide="chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="differentials">
+        <div class="diff-layout">
+            <div>
+                <span class="section-label">Por que a Prime?</span>
+                <h2 class="section-title">O Padrão <em>Internacional</em> de Excelência</h2>
+                <p style="color: var(--white-dim); margin: 20px 0 40px;">Não somos apenas uma clínica, somos um centro de transformação estética onde cada detalhe é planejado para o seu conforto.</p>
+                <div class="diff-items">
+                    <div class="diff-item reveal">
+                        <span class="diff-icon">🔬</span>
+                        <h4 class="diff-title">Alta Tecnologia</h4>
+                        <p class="diff-text">Scanners 3D e softwares de simulação para prever seu resultado.</p>
+                    </div>
+                    <div class="diff-item reveal">
+                        <span class="diff-icon">🏛️</span>
+                        <h4 class="diff-title">Ambiente VIP</h4>
+                        <p class="diff-text">Privacidade e conforto em um espaço luxuoso e acolhedor.</p>
+                    </div>
+                    <div class="diff-item reveal">
+                        <span class="diff-icon">🌟</span>
+                        <h4 class="diff-title">Atendimento Elite</h4>
+                        <p class="diff-text">Concierge dedicado para acompanhar toda sua jornada conosco.</p>
+                    </div>
+                    <div class="diff-item reveal">
+                        <span class="diff-icon">🎯</span>
+                        <h4 class="diff-title">Foco no Natural</h4>
+                        <p class="diff-text">Resultados que respeitam sua identidade e harmonia facial.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="diff-images">
+                <div class="diff-img-wrapper reveal"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/MMgNwjEWeoaQvviN.jpg" alt="Clínica"></div>
+                <div class="diff-img-wrapper reveal"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/JlgfXradlfIXUFgT.jpg" alt="Recepção"></div>
+                <div class="diff-img-wrapper reveal" style="grid-column: span 2; height: 200px;"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029709575/IWPGqelNwnTuSiaD.jpg" alt="Procedimento"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="section-header">
+            <span class="section-label">Experiências Reais</span>
+            <h2 class="section-title">O que nossos <em>pacientes dizem</em></h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <i data-lucide="quote" class="quote-icon"></i>
+                <div class="test-stars">
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                </div>
+                <p class="test-text">"Minha vida mudou depois que fiz as lentes na Prime. O atendimento é impecável e o resultado ficou muito além do que eu imaginava."</p>
+                <div class="test-user">
+                    <div class="test-avatar">AC</div>
+                    <div class="test-info">
+                        <h4>Ana Carolina M.</h4>
+                        <span>Lentes de Porcelana</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <i data-lucide="quote" class="quote-icon"></i>
+                <div class="test-stars">
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                </div>
+                <p class="test-text">"O ambiente transmite uma paz incrível. Fiz meu implante com total segurança e tecnologia. Recomendo para quem busca o melhor."</p>
+                <div class="test-user">
+                    <div class="test-avatar">RS</div>
+                    <div class="test-info">
+                        <h4>Roberto S.</h4>
+                        <span>Implante Dentário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <i data-lucide="quote" class="quote-icon"></i>
+                <div class="test-stars">
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                    <i data-lucide="star" fill="currentColor"></i>
+                </div>
+                <p class="test-text">"A harmonização facial ficou super natural. A Dra. é uma artista! Me sinto muito mais confiante e rejuvenescida."</p>
+                <div class="test-user">
+                    <div class="test-avatar">FL</div>
+                    <div class="test-info">
+                        <h4>Fernanda L.</h4>
+                        <span>Estética Facial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="cta-content reveal">
+            <h2 class="cta-title">Pronto para elevar o <em>padrão do seu sorriso?</em></h2>
+            <p class="cta-desc">Agende agora sua avaliação exclusiva e descubra como a Prime pode transformar sua vida através da odontologia de luxo.</p>
+            <a href="https://wa.me/message/NXNX54IA5CBYK1" class="btn-primary" style="margin: 0 auto; width: fit-content;" target="_blank">
+                Agendar Minha Avaliação <i data-lucide="calendar"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i data-lucide="gem"></i></div>
+                    <div class="logo-text">
+                        <h1>Prime</h1>
+                        <span>Clínica Odontológica</span>
+                    </div>
+                </a>
+                <p>Elevando o padrão da odontologia estética com tecnologia, arte e cuidado humanizado.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/prime_odontologiatupa" class="social-link" target="_blank"><i data-lucide="instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1K2yqKVTDG/" class="social-link" target="_blank"><i data-lucide="facebook"></i></a>
+                    <a href="https://wa.me/message/NXNX54IA5CBYK1" class="social-link" target="_blank"><i data-lucide="message-circle"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Links Rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#hero">Início</a></li>
+                    <li><a href="#procedures">Procedimentos</a></li>
+                    <li><a href="#differentials">Diferenciais</a></li>
+                    <li><a href="#testimonials">Depoimentos</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contatos</h4>
+                <ul class="footer-links">
+                    <li>Tupã - SP</li>
+                    <li><a href="https://wa.me/message/NXNX54IA5CBYK1" target="_blank">Agendar via WhatsApp</a></li>
+                    <li>Segunda a Sexta: 08h - 18h</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 <span>Prime Odontologia</span>. Todos os direitos reservados.</p>
+            <p>Criado com ✦ para o seu brilho</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/message/NXNX54IA5CBYK1" class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle" size="32"></i>
+    </a>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        tl.from(".hero-title", { y: 100, opacity: 0, duration: 1.2, ease: "power4.out" })
+          .from(".hero-desc", { y: 50, opacity: 0, duration: 1, ease: "power4.out" }, "-=0.8")
+          .from(".badge", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.7)" }, "-=1")
+          .from(".hero-btns", { y: 30, opacity: 0, duration: 0.8, ease: "power4.out" }, "-=0.6")
+          .from(".hero-image", { x: 100, opacity: 0, duration: 1.5, ease: "power4.out" }, "-=1.5");
+
+        // Reveal animations on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        reveals.forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power4.out"
+            });
+        });
+
+        // Parallax effect on hero image
+        gsap.to(".hero-image img", {
+            scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 100,
+            scale: 1.1
+        });
+    </script>
+</body>
+</html>
